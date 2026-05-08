@@ -1,0 +1,11 @@
+.env
+.git
+__pycache__/
+*.pyc
+frontend/node_modules/
+frontend/dist/
+repo_clone_temp/
+chroma_db/
+chroma_db_local/
+.venv/
+venv/

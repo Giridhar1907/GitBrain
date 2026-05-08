@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitBrain - AI Codebase Explainer</title>
+    <!-- Modern Typography from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    
+    <!-- Animated Background -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <main class="container glass-panel">
+        
+        <header>
+            <div class="logo">
+                <i data-lucide="git-branch" class="icon-accent"></i>
+                <h1>GitBrain<span class="dot">.</span></h1>
+            </div>
+            <p class="subtitle">Instantly understand any GitHub repository with AI.</p>
+        </header>
+
+        <section class="setup-section">
+            <div class="input-group">
+                <div class="input-icon">
+                    <i data-lucide="github"></i>
+                    <input type="text" id="repoUrl" placeholder="https://github.com/username/repository" autocomplete="off">
+                </div>
+                <button id="indexBtn" class="btn-primary">
+                    <span class="btn-text">Index Repository</span>
+                    <i data-lucide="zap" class="btn-icon"></i>
+                </button>
+            </div>
+            <div id="indexStatus" class="status-message hidden">
+                <div class="spinner"></div>
+                <span>Cloning & Parsing Codebase...</span>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="chat-section">
+            <div class="chat-display" id="chatDisplay">
+                <div class="message system-msg">
+                    <i data-lucide="bot"></i>
+                    <div class="msg-bubble">
+                        Welcome! Please index a repository above, then ask me anything about how the code works.
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-wrapper">
+                <textarea id="questionInput" placeholder="Ask a question... (e.g. 'Where is authentication handled?')" rows="1" disabled></textarea>
+                <button id="askBtn" class="btn-icon-only" disabled>
+                    <i data-lucide="send"></i>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
